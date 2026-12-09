@@ -50,29 +50,50 @@ Replica o movimento do braço direito do utilizador. Move-se conforme o ângulo 
 >**Senão** não faz nada
 
 
-A cada chamada de ```loop()```, o código verifica se há dados disponíveis na serial. Enquanto houver dados, lê os caracteres um a um:
+#### - Python
+O programa utiliza a webcam e o MediaPipe para detetar o braço direito e calcular os ângulos do ombro e do cotovelo. Envia esses valores ao Arduino pela porta série, a **115200 baud**, e apresenta os ângulos no ecrã. Para terminar, prima ```q```. A porta do Arduino deve ser indicada ao iniciar o programa; a câmara usada por defeito é a primeira disponível.
 
-1. Ignora o ```\r```
-2. Quando encontra o ```\n```, trata os dados como uma linha: se não exceder o buffer = termina  string com ```\0``` e chama o ```applyAngles()```
-3. Depois, zera o tamanho e o indicador de excesso
-4. Para qualquer outro carácter, guarda-o no buffer se houver espaço. Se estiver cheio, marca a linha como excedida; a linha será descartada quando chegar o ```\n```
-5. Quando não há mais caracteres disponíveis, o ```loop()``` termina.
-6. O Arduino chama ```loop()``` novamente e continua.
+
+#### - C++
+O Arduino recebe pela porta série os ângulos enviados pelo programa Python, no formato ```ângulo_do_ombro,ângulo_do_cotovelo```. Cada valor tem de estar entre 0° e 180°. Quando os dois valores são válidos, o Arduino move os servomotores ligados aos **pinos 9 e 6**. Ao iniciar, posiciona ambos em **90°**. Linhas incompletas, valores inválidos ou mensagens demasiado longas são ignorados.
+
 
 ## Código
-?
 
- 
+#### - Python
+
+ A função ```calculate_angle``` calcula o ângulo no ponto ```vertex```, entre os outros dois pontos. Ajusta as coordenadas dos pontos às dimensões da imagem e usa operações matemáticas para obter o ângulo em graus. O resultado é arredondado. Se não for possível calcular o ângulo, devolve ```None```.
+
+A função ```main``` lê a porta do Arduino e o índice da câmara indicados ao iniciar o programa. Abre a comunicação série a **115200 baud**, espera que o Arduino inicie e liga a webcam. O MediaPipe deteta o ombro, o cotovelo, o pulso e a anca direitos. Quando esses pontos estão suficientemente visíveis, o programa calcula os ângulos do ombro e do cotovelo.
+
+Os ângulos são enviados ao Arduino numa linha de texto, separados por uma vírgula. O ângulo do cotovelo é ajustado com a operação ```180 - ângulo```. O programa também mostra os ângulos e os pontos detetados na imagem da câmara. Prima ```q``` para sair; ao terminar, a câmara e as janelas são fechadas.
+
+#### - C++
+
+A função ```parseAngle``` converte o texto recebido num número inteiro. Rejeita texto vazio, valores com caracteres extra e números fora do intervalo de 0 a 180 graus. Se o valor for válido, guarda o ângulo na variável indicada e devolve true.
+
+A função ```applyAngles``` procura uma vírgula que separa os valores do ombro e do cotovelo. Divide a linha nesse ponto e verifica se os dois valores são válidos. Se forem, move os servomotores para os ângulos indicados. Se faltar a vírgula ou algum valor for inválido, os servos não se movem.
+
+A função ```setup``` inicia a **comunicação série a 115200 baud**, liga os servos aos **pinos 9 e 6** e coloca ambos na posição de **90 graus** quando o Arduino é iniciado.
+
+A função ```loop``` lê os dados recebidos pela porta série até encontrar o fim de uma linha, indicado por ```\n```. Ignora ```\r```, permitindo trabalhar com diferentes formatos de fim de linha. Quando recebe uma linha completa, processa os ângulos, exceto se a mensagem ultrapassar o tamanho do buffer. Depois, prepara o buffer para receber a próxima linha.
+
 ## Referências técnicas
-Servo Motor Basics with Arduino [Link](https://docs.arduino.cc/learn/electronics/servo-motors/)
+Servo Motor Basics with Arduino. [Link](https://docs.arduino.cc/learn/electronics/servo-motors/)
 - Biblioteca da programação do servo
 
-The Cat Communication Robot [Link](https://fabacademy.org/2025/labs/benfica/students/daniel-osika/WEEK12-13/)
+The Cat Communication Robot. [Link](https://fabacademy.org/2025/labs/benfica/students/daniel-osika/WEEK12-13/)
 - Ajudou no desenvolvimento do conceito e a simplificar dependências de estruturas.
 
+MediaPipe. [Link](https://chuoling.github.io/mediapipe/)
  
 ## Fotografias e vídeo
 
+
+
+## Transparência
+O processo ocurreu com a ajuda do professor André Rocha e o Copilot integrado no VSCode.
+Com os conhecimentos do professor, escreveu-se um prompt para a IA criar um script de Python com resurso a MediaPipe.
 
 ---
 > Trabalho efetuado por Maria Carrilho, nº 2024311, e Marisa Filipe, nº 2024338, em âmbito da disciplina de Design de Inovação, exercício de Computação Física final.
