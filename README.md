@@ -98,6 +98,19 @@ MediaPipe. [Link](https://chuoling.github.io/mediapipe/)
 ## 8. Registo do protótipo 
 
 ## 9. Processo
+Depois de decidirmos a direçao conceptual do projeto foram feitas experiencias
+1 experiencia: colectamos os servos, ligamos os fios corretos e com pouca preocupaçao montamos uns suportes só de teste com alguns restos de esferovite e fita cola de forma a simular a articulaçao do ombro e antebraço sem qualquer suporte. acabou por ser exploratorio e percebeu se que seria mais adequado algo leve e mais vertical com uma dependencia central e uma base inferior. o codigo da base de dados estava adaptado ao potenciometro logo foi mudado para ser movimentado a partir dos dados recolhidos da camera do pc. 
+2 experiencia: a partir da experiencia anterior foi criado um prototipo de peças de madeira que foram cortadas na cnc ( foram cortadas a base, suportes e as peças verticais ) e uns encaixes para o servo q aparafusamos e colamos com supercola depois de termos impresso 3d. as peças estavam apertadas por isso foram lixadas para conseguirem entrar os motores. um circulo de rotaçao acabou por perder o formato e depois teve de ser substituido por outro impresso em 3d. existia problemas de controle do movimento das peças por isso o codigo foi melhorado para ter reaçoes menos agressivas, da mesma forma, os fios nao conseguiam suportar a carga de energia por isso a peça passou a ser alimentada pelo transformador. adicionalmente, as peças verticais ficaram pouco estaveis por conta do peso do mdf.
+3 experiencia (final): ja com todos estes detalhes em conta, o professor fundamentou uma estrutura nova a pensar na problematica do peso, no qual se reutilizou os suportes, a base e osencaixes impressos da outra estrutura e se tentou solucionar da forma mais eficiente o movimento. 
+(conclusão extra com imagem ou video)
+esta estrutura acabou por não ter propriamente uma reação perfeita ao movimento por ter problemas na area do ombro porém será remodelada com tempo até ao fim do semestre de forma a ter em conta o seu uso com a disciplina subjacente. Logo, o projeto nesta entrega fica estagnado neste desenvolvimento posterior, no qual serão pensadas mais a fundo mudanças da depedencia da camera com outras partes do corpo menos obvias e mais interessantes com micromovimentos dos olhos, dedos, expressoes faciais, etc. de forma a ter em conta um resultado satisfatorio ao que este objeto pede fisicamente.
+
+https://a360.co/4jVYkqk  (link do todo inteiro com os motores q usamos de ref)
+https://a360.co/4jl04cL (peça rotativa que foi impressa)
+
+https://grabcad.com/library/servo-motor-mg-995-1 (ref do motor)
+https://grabcad.com/library/mg995-star-horn-gear-1 (ref da estrela do servo)
+
 
 ## 10. Uso de IA
 O processo ocorreu com a ajuda do professor André Rocha e o Copilot integrado no VSCode.
