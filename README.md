@@ -1,5 +1,5 @@
 # Ossos
-por Maria Carrilho (nº 2024311) e Marisa Filipe (2024338) turma 3J
+Por Maria Carrilho (nº 2024311) e Marisa Filipe (2024338) turma 3J
 
 ## 1. Conceito / Motivação
 Este projeto consiste num objeto desenvolvido no âmbito da unidade curricular de Projeto em Artes, Tecnologias e Multimédia I, onde este imita o movimento do corpo humano em tempo real, manipulando a movimentação de um esqueleto de acordo com a temática trabalhada na disciplina.
@@ -70,8 +70,10 @@ O mecanismo replica o movimento do braço direito do utilizador, ajustando-se co
 - Recebe os ângulos pela porta série no formato ```ângulo_do_ombro,ângulo_do_cotovelo```, aceitando apenas valores entre **0°** e **180°**. Quando ambos os valores são válidos, aciona os servomotores ligados aos **pinos 9 e 6**. No arranque, posiciona os dois servos em 90°. Linhas incompletas, valores inválidos ou mensagens demasiado longas são ignorados.
 
 
-#### Calibração
+#### Calibração:
+
 Valores lidos: Ângulo do ombro e cotovelo entre 0° e 180°.
+
 Limiares escolhidos: Servos posicionados em 90º.
 
 ---
@@ -109,7 +111,10 @@ MediaPipe. [Link](https://chuoling.github.io/mediapipe/)
 ## 8. Registo do protótipo 
 
 [Link para o drive](https://drive.google.com/drive/folders/1f1Ot7wqIbwGrQAwBHl8vlCQ5z8qKcim0?usp=sharing)
-![Link para o drive](https://drive.google.com/drive/folders/1f1Ot7wqIbwGrQAwBHl8vlCQ5z8qKcim0?usp=sharing)
+
+![Braço esticado](images/braco_esticado.jpeg)
+Fotografia da 2a experiência
+
 
 
 ## 9. Processo
@@ -130,19 +135,20 @@ Surgiram também desafios de controlo e alimentação: o código foi afinado par
 
 Tendo em conta todos estes constrangimentos, o professor propôs uma nova estrutura pensada especificamente para reduzir o problema do peso, reaproveitando a base, os suportes e os encaixes impressos em 3D do protótipo anterior para tornar o movimento mais eficiente. 
 
-![Esquema do circuito](images/Foto_final.jpeg)
+![](images/Foto_final.jpeg)
 
 Esta estrutura ainda não apresenta uma reação totalmente fluida devido a limitações na zona do ombro, pelo que será remodelada até ao final do semestre para responder plenamente às exigências da unidade curricular. Assim, nesta entrega, o projeto encontra-se numa fase intermédia de evolução. Nos próximos desenvolvimentos, prevê-se explorar a relação da câmara com zonas do corpo menos óbvias e mais subtis (como micromovimentos dos olhos, dedos ou expressões faciais) de modo a alcançar um resultado mais expressivo e adequado ao que o objeto pede fisicamente.
 
 
 
 #### Modelos e peças de referência (3D)
+
  - Modelo completo com os motores de referência (Autodesk) [Link.](https://a360.co/4jVYkqk)
  - Peça rotativa impressa em 3D (Autodesk) [Link.](https://a360.co/4jl04cL)
  - Referência do motor MG995 (GrabCAD) [Link.](https://grabcad.com/library/servo-motor-mg-995-1)
  - Referência da estrela do servo MG995 (GrabCAD) [Link.](https://grabcad.com/library/mg995-star-horn-gear-1)
 
-
+---
 
 ## 10. Uso de IA
 
