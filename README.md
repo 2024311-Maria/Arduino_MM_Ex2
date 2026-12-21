@@ -46,7 +46,7 @@ O mecanismo replica o movimento do braço direito do utilizador, ajustando-se co
 
 ## 4. Esquema do circuito
 
-
+![Esquema do circuito](images/Esquema_circuito.jpeg)
 
  
 ## 5. MCU + Algoritmo
