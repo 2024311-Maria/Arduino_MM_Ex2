@@ -1,5 +1,5 @@
 # Ossos
-por Maria Carrilho (nº 2024311) e Marisa Filipe (2024338) turma 3J.
+por Maria Carrilho (nº 2024311) e Marisa Filipe (2024338) turma 3J
 
 ## 1. Conceito / Motivação
 Este projeto consiste num objeto desenvolvido no âmbito da unidade curricular de Projeto em Artes, Tecnologias e Multimédia I, onde este imita o movimento do corpo humano em tempo real, manipulando a movimentação de um esqueleto de acordo com a temática trabalhada na disciplina.
@@ -38,10 +38,10 @@ Gilbert Peyre - J'ai Froid (1998) / Haltérophile (1987-1990). ["J'ai Froid" - F
  
 ## 3. Inputs/outputs
 
-- **Input** - 
+- **Input:** - 
 A câmara do computador lê o corpo do utilizador e analisa o movimento do braço direito. Como alternativa, o objeto também pode ser controlado através de um potenciómetro.
 
-- **Output** -
+- **Output:** -
 O mecanismo replica o movimento do braço direito do utilizador, ajustando-se consoante os ângulos do ombro e do cotovelo.
 
 ## 4. Esquema do circuito
@@ -57,13 +57,15 @@ O mecanismo replica o movimento do braço direito do utilizador, ajustando-se co
 
 >**Senão** não faz nada
 
-#### Funcionamento geral: 
+---
 
-- Python:
+### Funcionamento geral: 
+
+#### - Python: 
 
 - Utiliza a webcam e o MediaPipe para detetar o braço direito e calcular os ângulos do ombro e do cotovelo. Envia estes valores ao Arduino pela porta série a **115200 baud** e apresenta os ângulos no ecrã. A porta do Arduino deve ser indicada ao iniciar o programa, sendo usada por defeito a primeira câmara disponível. Para terminar, basta premir a tecla ```q```.
 
-- C++ (Arduino):
+#### - C++ (Arduino): 
 
 - Recebe os ângulos pela porta série no formato ```ângulo_do_ombro,ângulo_do_cotovelo```, aceitando apenas valores entre **0°** e **180°**. Quando ambos os valores são válidos, aciona os servomotores ligados aos **pinos 9 e 6**. No arranque, posiciona os dois servos em 90°. Linhas incompletas, valores inválidos ou mensagens demasiado longas são ignorados.
 
@@ -72,22 +74,25 @@ O mecanismo replica o movimento do braço direito do utilizador, ajustando-se co
 Valores lidos: Ângulo do ombro e cotovelo entre 0° e 180°.
 Limiares escolhidos: Servos posicionados em 90º.
 
-
-
+---
 
 ### Estrutura do Código
 
-#### - Python
+#### - Python:
 
-```calculate_angle```: Função que calcula o ângulo no ponto vertex, entre os outros dois pontos. Ajusta as coordenadas às dimensões da imagem, calcula o ângulo em graus e arredonda o resultado. Caso não seja possível efetuar o cálculo, devolve ```'None'```.
-```main```: Lê a porta do Arduino e o índice da câmara indicados no arranque, abre a comunicação série a **115200 baud**, aguarda que o Arduino inicie e ativa a webcam. Através do MediaPipe, identifica o ombro, o cotovelo, o pulso e a anca do lado direito. Quando estes pontos estão suficientemente visíveis, calcula os ângulos do ombro e do cotovelo (ajustando este último com a operação ```"180 - ângulo"```) e envia-os ao Arduino numa linha de texto separados por vírgula. Em paralelo, exibe os pontos detetados e os respetivos ângulos sobre a imagem da câmara. Ao premir a tecla ```'q'```, encerra a câmara e fecha as janelas.
+- ```calculate_angle```: Função que calcula o ângulo no ponto vertex, entre os outros dois pontos. Ajusta as coordenadas às dimensões da imagem, calcula o ângulo em graus e arredonda o resultado. Caso não seja possível efetuar o cálculo, devolve ```'None'```.
 
-#### - C++
+- ```main```: Lê a porta do Arduino e o índice da câmara indicados no arranque, abre a comunicação série a **115200 baud**, aguarda que o Arduino inicie e ativa a webcam. Através do MediaPipe, identifica o ombro, o cotovelo, o pulso e a anca do lado direito. Quando estes pontos estão suficientemente visíveis, calcula os ângulos do ombro e do cotovelo (ajustando este último com a operação ```"180 - ângulo"```) e envia-os ao Arduino numa linha de texto separados por vírgula. Em paralelo, exibe os pontos detetados e os respetivos ângulos sobre a imagem da câmara. Ao premir a tecla ```'q'```, encerra a câmara e fecha as janelas.
 
-```parseAngle```: Função que converte o texto recebido num número inteiro. Rejeita texto vazio, caracteres extra ou números fora do intervalo de **0 a 180 graus**. Se o valor for válido, guarda o ângulo na variável indicada e devolve ```true```.
-```applyAngles```: Função que procura a vírgula que separa os valores do ombro e do cotovelo, divide a linha nesse ponto e valida ambos os valores. Se forem válidos, move os servomotores para os ângulos indicados; caso contrário, ou se faltar a vírgula, os servos mantêm-se parados.
-```setup```: Inicia a comunicação série a **115200 baud**, associa os servos aos **pinos 9 e 6** e coloca ambos na **posição inicial de 90°**.
-```main loop```: Lê os dados recebidos pela porta série até detetar o fim de linha (```\n```), ignorando ```\r``` para garantir compatibilidade com diferentes formatos. Quando recebe uma linha completa dentro do tamanho do buffer, processa os ângulos e prepara o buffer para a leitura seguinte.
+#### - C++:
+
+- ```parseAngle```: Função que converte o texto recebido num número inteiro. Rejeita texto vazio, caracteres extra ou números fora do intervalo de **0 a 180 graus**. Se o valor for válido, guarda o ângulo na variável indicada e devolve ```true```.
+
+- ```applyAngles```: Função que procura a vírgula que separa os valores do ombro e do cotovelo, divide a linha nesse ponto e valida ambos os valores. Se forem válidos, move os servomotores para os ângulos indicados; caso contrário, ou se faltar a vírgula, os servos mantêm-se parados.
+
+- ```setup```: Inicia a comunicação série a **115200 baud**, associa os servos aos **pinos 9 e 6** e coloca ambos na **posição inicial de 90°**.
+
+- ```main loop```: Lê os dados recebidos pela porta série até detetar o fim de linha (```\n```), ignorando ```\r``` para garantir compatibilidade com diferentes formatos. Quando recebe uma linha completa dentro do tamanho do buffer, processa os ângulos e prepara o buffer para a leitura seguinte.
 
 
 
@@ -110,17 +115,17 @@ MediaPipe. [Link](https://chuoling.github.io/mediapipe/)
 
 Definida a direção conceptual do projeto, o desenvolvimento avançou através de três experiências iterativas:
 
-#### 1.ª Experiência — Exploração inicial
+#### - 1.ª Experiência — Exploração inicial
 
 Reunimos os servos, efetuámos as ligações corretas e montámos suportes provisórios com restos de esferovite e fita-cola, de forma descomprometida, para simular a articulação do ombro e do antebraço sem uma estrutura rígida. Esta fase exploratória permitiu perceber que o mecanismo precisaria de ser mais leve e vertical, apoiado numa dependência central e numa base inferior. A nível de programação, o código base que originalmente preparado para o potenciómetro, foi adaptado para responder aos dados recolhidos pela câmara do computador.
 
-#### 2.ª Experiência — Protótipo em MDF e impressão 3D
+#### - 2.ª Experiência — Protótipo em MDF e impressão 3D
 
 Com base nas conclusões anteriores, criámos um protótipo com peças de madeira cortadas em CNC (base, suportes e peças verticais) combinadas com encaixes impressos em 3D para os servos, fixados com parafusos e supercola. Como os encaixes ficaram demasiado justos, foi necessário lixá-los para inserir os motores. Durante os testes, um disco de rotação deformou-se e teve de ser substituído por uma nova peça impressa em 3D.
 
 Surgiram também desafios de controlo e alimentação: o código foi afinado para suavizar reações demasiado bruscas e, como os fios não suportavam a carga energética necessária, o sistema passou a ser alimentado por um transformador. Além disso, o peso do MDF comprometeu a estabilidade das peças verticais.
 
-#### 3.ª Experiência — Reestruturação e próximos passos
+#### - 3.ª Experiência — Reestruturação e próximos passos
 
 Tendo em conta todos estes constrangimentos, o professor propôs uma nova estrutura pensada especificamente para reduzir o problema do peso, reaproveitando a base, os suportes e os encaixes impressos em 3D do protótipo anterior para tornar o movimento mais eficiente. 
 
@@ -130,7 +135,7 @@ Esta estrutura ainda não apresenta uma reação totalmente fluida devido a limi
 
 
 
-##### Modelos e peças de referência (3D)
+#### Modelos e peças de referência (3D)
  - Modelo completo com os motores de referência (Autodesk) [Link.](https://a360.co/4jVYkqk)
  - Peça rotativa impressa em 3D (Autodesk) [Link.](https://a360.co/4jl04cL)
  - Referência do motor MG995 (GrabCAD) [Link.](https://grabcad.com/library/servo-motor-mg-995-1)
