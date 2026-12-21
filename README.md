@@ -108,7 +108,8 @@ MediaPipe. [Link](https://chuoling.github.io/mediapipe/)
  
 ## 8. Registo do protótipo 
 
-
+[Link para o drive](https://drive.google.com/drive/folders/1f1Ot7wqIbwGrQAwBHl8vlCQ5z8qKcim0?usp=sharing)
+![Link para o drive](https://drive.google.com/drive/folders/1f1Ot7wqIbwGrQAwBHl8vlCQ5z8qKcim0?usp=sharing)
 
 
 ## 9. Processo
@@ -129,7 +130,7 @@ Surgiram também desafios de controlo e alimentação: o código foi afinado par
 
 Tendo em conta todos estes constrangimentos, o professor propôs uma nova estrutura pensada especificamente para reduzir o problema do peso, reaproveitando a base, os suportes e os encaixes impressos em 3D do protótipo anterior para tornar o movimento mais eficiente. 
 
-(Espaço reservado para conclusão visual com imagem ou vídeo.)
+![Esquema do circuito](images/Foto_final.jpeg)
 
 Esta estrutura ainda não apresenta uma reação totalmente fluida devido a limitações na zona do ombro, pelo que será remodelada até ao final do semestre para responder plenamente às exigências da unidade curricular. Assim, nesta entrega, o projeto encontra-se numa fase intermédia de evolução. Nos próximos desenvolvimentos, prevê-se explorar a relação da câmara com zonas do corpo menos óbvias e mais subtis (como micromovimentos dos olhos, dedos ou expressões faciais) de modo a alcançar um resultado mais expressivo e adequado ao que o objeto pede fisicamente.
 
