@@ -2,121 +2,145 @@
 por Maria Carrilho (nº 2024311) e Marisa Filipe (2024338) turma 3J.
 
 ## 1. Conceito / Motivação
-Um objeto que imita o movimento do corpo humano quando o utilizador se mexe, para manipular o movimento dum esqueleto de acordo com uma temática da unidade curricular de Projeto em Artes, Tecnologias e Multimédia I.
+Este projeto consiste num objeto desenvolvido no âmbito da unidade curricular de Projeto em Artes, Tecnologias e Multimédia I, onde este imita o movimento do corpo humano em tempo real, manipulando a movimentação de um esqueleto de acordo com a temática trabalhada na disciplina.
 
 
 - **Porquê este objeto?** -
-De acordo com a pesquisa feita para a unidade curricular de Projeto em Artes, Tecnologias e Multimédia I, tiramos interesse nos objetos artísticos em movimento e ficamos interessadas em como podíamos recriar movimento através da computação fisica.
+A partir da pesquisa realizada na unidade curricular, despertou-nos o interesse por objetos artísticos cinéticos e pela forma como podemos recriar o movimento através da computação física.
 
 
 - **Para quem?** -
-Este objeto foi concebido para o espectador de uma instalação artística no âmbito da unidade curricular de Projeto em Artes, Tecnologias e Multimédia I.
+O objeto foi concebido para o espectador de uma instalação artística.
 
 
-- **O que deve provocar em quem o usa?** -
-Em contexto instalativo, o objeto pretende provocar estranheza perante a mímica do utilizador.
+- **O que deve provocar?** -
+Em contexto instalativo, procura gerar uma sensação de estranheza perante a mímica dos gestos do utilizador.
+
+
 
 
 ## 2. Referências
 
+As referências abaixo sustentam o conceito do projeto, orientando decisões de estrutura e revestimento e ligando o movimento a uma poética visual:
+
 Taiki Yokote - Until You Become Soil (2024). [Link](https://www.tiktok.com/@artvangarde/video/7706102663498272032?is_from_webapp=1)
-- Movimento que aparenta ser natural, estrutura robótica e revestimento de pelo natural com alguma estranheza.
+- Movimento de aparência orgânica, estrutura robótica e revestimento de pelo natural que introduz alguma estranheza.
 
 Vadim Gordeev (Série de Obras Mecânicas). 
 [Link](https://www.tiktok.com/@artvangarde/video/7687585362658479392) + [Instagram do artista](https://www.instagram.com/avangardeev/)
-- Fragilidade robótica e material, movimento minucioso mecânico, fios assumidos como parte da estrutura.
+- Fragilidade robótica e material, movimento mecânico minucioso e fios assumidos como parte integrante da estrutura.
 
 Gilbert Peyre - J'ai Froid (1998) / Haltérophile (1987-1990). ["J'ai Froid" - Filme 2007](https://www.youtube.com/watch?v=dsQbudf5pis) + ["Haltérophile"](https://www.youtube.com/watch?v=f9SxXbK72WA)
-- Movimento circular complexo e inteligente e estrutura mecânica complexa.
+- Estrutura mecânica elaborada e movimento circular complexo e inteligente.
 
-Sustentam o conceito como referência através de decisões relativas à estrutura e revestimento, relacionando o movimento a uma poética visual.
+
 
  
 ## 3. Inputs/outputs
 
 - **Input** - 
-A câmara do computador lê o corpo do utilizador e analisa o movimento do braço direito. De forma alternativa, pode ser movido por um potenciómetro.
+A câmara do computador lê o corpo do utilizador e analisa o movimento do braço direito. Como alternativa, o objeto também pode ser controlado através de um potenciómetro.
 
 - **Output** -
-Replica o movimento do braço direito do utilizador. Move-se conforme o ângulo do ombro e cotovelo do utilizador.
+O mecanismo replica o movimento do braço direito do utilizador, ajustando-se consoante os ângulos do ombro e do cotovelo.
 
 ## 4. Esquema do circuito
+
 
 
  
 ## 5. MCU + Algoritmo
 
->**Se** detecta um corpo
+### Lógica base
 
->**Então** rastreia o braço direito
+>**Se** detecta um corpo: rastreia o braço direito
 
 >**Senão** não faz nada
 
-#### Funcionamento: 
+#### Funcionamento geral: 
 
-- Python
-O programa utiliza a webcam e o MediaPipe para detetar o braço direito e calcular os ângulos do ombro e do cotovelo. Envia esses valores ao Arduino pela porta série, a **115200 baud**, e apresenta os ângulos no ecrã. Para terminar, prima ```q```. A porta do Arduino deve ser indicada ao iniciar o programa; a câmara usada por defeito é a primeira disponível.
+- Python:
 
+- Utiliza a webcam e o MediaPipe para detetar o braço direito e calcular os ângulos do ombro e do cotovelo. Envia estes valores ao Arduino pela porta série a **115200 baud** e apresenta os ângulos no ecrã. A porta do Arduino deve ser indicada ao iniciar o programa, sendo usada por defeito a primeira câmara disponível. Para terminar, basta premir a tecla ```q```.
 
-- C++
-O Arduino recebe pela porta série os ângulos enviados pelo programa Python, no formato ```ângulo_do_ombro,ângulo_do_cotovelo```. Cada valor tem de estar entre 0° e 180°. Quando os dois valores são válidos, o Arduino move os servomotores ligados aos **pinos 9 e 6**. Ao iniciar, posiciona ambos em **90°**. Linhas incompletas, valores inválidos ou mensagens demasiado longas são ignorados.
+- C++ (Arduino):
+
+- Recebe os ângulos pela porta série no formato ```ângulo_do_ombro,ângulo_do_cotovelo```, aceitando apenas valores entre **0°** e **180°**. Quando ambos os valores são válidos, aciona os servomotores ligados aos **pinos 9 e 6**. No arranque, posiciona os dois servos em 90°. Linhas incompletas, valores inválidos ou mensagens demasiado longas são ignorados.
+
 
 #### Calibração
-Valores lidos: Ângulo do ombro e cotovelo - entre 0° e 180°
-Limiares escolhidos: Servos posicionados em 90º
+Valores lidos: Ângulo do ombro e cotovelo entre 0° e 180°.
+Limiares escolhidos: Servos posicionados em 90º.
 
 
-### Código
+
+
+### Estrutura do Código
 
 #### - Python
 
- A função ```calculate_angle``` calcula o ângulo no ponto ```vertex```, entre os outros dois pontos. Ajusta as coordenadas dos pontos às dimensões da imagem e usa operações matemáticas para obter o ângulo em graus. O resultado é arredondado. Se não for possível calcular o ângulo, devolve ```None```.
-
-A função ```main``` lê a porta do Arduino e o índice da câmara indicados ao iniciar o programa. Abre a comunicação série a **115200 baud**, espera que o Arduino inicie e liga a webcam. O MediaPipe deteta o ombro, o cotovelo, o pulso e a anca direitos. Quando esses pontos estão suficientemente visíveis, o programa calcula os ângulos do ombro e do cotovelo.
-
-Os ângulos são enviados ao Arduino numa linha de texto, separados por uma vírgula. O ângulo do cotovelo é ajustado com a operação ```180 - ângulo```. O programa também mostra os ângulos e os pontos detetados na imagem da câmara. Prima ```q``` para sair; ao terminar, a câmara e as janelas são fechadas.
+```calculate_angle```: Função que calcula o ângulo no ponto vertex, entre os outros dois pontos. Ajusta as coordenadas às dimensões da imagem, calcula o ângulo em graus e arredonda o resultado. Caso não seja possível efetuar o cálculo, devolve ```'None'```.
+```main```: Lê a porta do Arduino e o índice da câmara indicados no arranque, abre a comunicação série a **115200 baud**, aguarda que o Arduino inicie e ativa a webcam. Através do MediaPipe, identifica o ombro, o cotovelo, o pulso e a anca do lado direito. Quando estes pontos estão suficientemente visíveis, calcula os ângulos do ombro e do cotovelo (ajustando este último com a operação ```"180 - ângulo"```) e envia-os ao Arduino numa linha de texto separados por vírgula. Em paralelo, exibe os pontos detetados e os respetivos ângulos sobre a imagem da câmara. Ao premir a tecla ```'q'```, encerra a câmara e fecha as janelas.
 
 #### - C++
 
-A função ```parseAngle``` converte o texto recebido num número inteiro. Rejeita texto vazio, valores com caracteres extra e números fora do intervalo de 0 a 180 graus. Se o valor for válido, guarda o ângulo na variável indicada e devolve true.
+```parseAngle```: Função que converte o texto recebido num número inteiro. Rejeita texto vazio, caracteres extra ou números fora do intervalo de **0 a 180 graus**. Se o valor for válido, guarda o ângulo na variável indicada e devolve ```true```.
+```applyAngles```: Função que procura a vírgula que separa os valores do ombro e do cotovelo, divide a linha nesse ponto e valida ambos os valores. Se forem válidos, move os servomotores para os ângulos indicados; caso contrário, ou se faltar a vírgula, os servos mantêm-se parados.
+```setup```: Inicia a comunicação série a **115200 baud**, associa os servos aos **pinos 9 e 6** e coloca ambos na **posição inicial de 90°**.
+```main loop```: Lê os dados recebidos pela porta série até detetar o fim de linha (```\n```), ignorando ```\r``` para garantir compatibilidade com diferentes formatos. Quando recebe uma linha completa dentro do tamanho do buffer, processa os ângulos e prepara o buffer para a leitura seguinte.
 
-A função ```applyAngles``` procura uma vírgula que separa os valores do ombro e do cotovelo. Divide a linha nesse ponto e verifica se os dois valores são válidos. Se forem, move os servomotores para os ângulos indicados. Se faltar a vírgula ou algum valor for inválido, os servos não se movem.
 
-A função ```setup``` inicia a **comunicação série a 115200 baud**, liga os servos aos **pinos 9 e 6** e coloca ambos na posição de **90 graus** quando o Arduino é iniciado.
-
-A função ```loop``` lê os dados recebidos pela porta série até encontrar o fim de uma linha, indicado por ```\n```. Ignora ```\r```, permitindo trabalhar com diferentes formatos de fim de linha. Quando recebe uma linha completa, processa os ângulos, exceto se a mensagem ultrapassar o tamanho do buffer. Depois, prepara o buffer para receber a próxima linha.
 
 ## 6. Referências técnicas
 Servo Motor Basics with Arduino. [Link](https://docs.arduino.cc/learn/electronics/servo-motors/)
-- Biblioteca da programação do servo
+- Biblioteca de programação do servo
 
 The Cat Communication Robot. [Link](https://fabacademy.org/2025/labs/benfica/students/daniel-osika/WEEK12-13/)
-- Ajudou no desenvolvimento do conceito e a simplificar dependências de estruturas.
+- Apoio no desenvolvimento do conceito e na simplificação das dependências estruturais.
 
 MediaPipe. [Link](https://chuoling.github.io/mediapipe/)
+- Ferramenta de deteção corporal usada no rastreio do braço.
  
 ## 8. Registo do protótipo 
 
+
+
+
 ## 9. Processo
-Depois de decidirmos a direçao conceptual do projeto foram feitas experiencias
-1 experiencia: colectamos os servos, ligamos os fios corretos e com pouca preocupaçao montamos uns suportes só de teste com alguns restos de esferovite e fita cola de forma a simular a articulaçao do ombro e antebraço sem qualquer suporte. acabou por ser exploratorio e percebeu se que seria mais adequado algo leve e mais vertical com uma dependencia central e uma base inferior. o codigo da base de dados estava adaptado ao potenciometro logo foi mudado para ser movimentado a partir dos dados recolhidos da camera do pc. 
-2 experiencia: a partir da experiencia anterior foi criado um prototipo de peças de madeira que foram cortadas na cnc ( foram cortadas a base, suportes e as peças verticais ) e uns encaixes para o servo q aparafusamos e colamos com supercola depois de termos impresso 3d. as peças estavam apertadas por isso foram lixadas para conseguirem entrar os motores. um circulo de rotaçao acabou por perder o formato e depois teve de ser substituido por outro impresso em 3d. existia problemas de controle do movimento das peças por isso o codigo foi melhorado para ter reaçoes menos agressivas, da mesma forma, os fios nao conseguiam suportar a carga de energia por isso a peça passou a ser alimentada pelo transformador. adicionalmente, as peças verticais ficaram pouco estaveis por conta do peso do mdf.
-3 experiencia (final): ja com todos estes detalhes em conta, o professor fundamentou uma estrutura nova a pensar na problematica do peso, no qual se reutilizou os suportes, a base e osencaixes impressos da outra estrutura e se tentou solucionar da forma mais eficiente o movimento. 
-(conclusão extra com imagem ou video)
-esta estrutura acabou por não ter propriamente uma reação perfeita ao movimento por ter problemas na area do ombro porém será remodelada com tempo até ao fim do semestre de forma a ter em conta o seu uso com a disciplina subjacente. Logo, o projeto nesta entrega fica estagnado neste desenvolvimento posterior, no qual serão pensadas mais a fundo mudanças da depedencia da camera com outras partes do corpo menos obvias e mais interessantes com micromovimentos dos olhos, dedos, expressoes faciais, etc. de forma a ter em conta um resultado satisfatorio ao que este objeto pede fisicamente.
 
-https://a360.co/4jVYkqk  (link do todo inteiro com os motores q usamos de ref)
-https://a360.co/4jl04cL (peça rotativa que foi impressa)
+Definida a direção conceptual do projeto, o desenvolvimento avançou através de três experiências iterativas:
 
-https://grabcad.com/library/servo-motor-mg-995-1 (ref do motor)
-https://grabcad.com/library/mg995-star-horn-gear-1 (ref da estrela do servo)
+#### 1.ª Experiência — Exploração inicial
+
+Reunimos os servos, efetuámos as ligações corretas e montámos suportes provisórios com restos de esferovite e fita-cola, de forma descomprometida, para simular a articulação do ombro e do antebraço sem uma estrutura rígida. Esta fase exploratória permitiu perceber que o mecanismo precisaria de ser mais leve e vertical, apoiado numa dependência central e numa base inferior. A nível de programação, o código base que originalmente preparado para o potenciómetro, foi adaptado para responder aos dados recolhidos pela câmara do computador.
+
+#### 2.ª Experiência — Protótipo em MDF e impressão 3D
+
+Com base nas conclusões anteriores, criámos um protótipo com peças de madeira cortadas em CNC (base, suportes e peças verticais) combinadas com encaixes impressos em 3D para os servos, fixados com parafusos e supercola. Como os encaixes ficaram demasiado justos, foi necessário lixá-los para inserir os motores. Durante os testes, um disco de rotação deformou-se e teve de ser substituído por uma nova peça impressa em 3D.
+
+Surgiram também desafios de controlo e alimentação: o código foi afinado para suavizar reações demasiado bruscas e, como os fios não suportavam a carga energética necessária, o sistema passou a ser alimentado por um transformador. Além disso, o peso do MDF comprometeu a estabilidade das peças verticais.
+
+#### 3.ª Experiência — Reestruturação e próximos passos
+
+Tendo em conta todos estes constrangimentos, o professor propôs uma nova estrutura pensada especificamente para reduzir o problema do peso, reaproveitando a base, os suportes e os encaixes impressos em 3D do protótipo anterior para tornar o movimento mais eficiente. 
+
+(Espaço reservado para conclusão visual com imagem ou vídeo.)
+
+Esta estrutura ainda não apresenta uma reação totalmente fluida devido a limitações na zona do ombro, pelo que será remodelada até ao final do semestre para responder plenamente às exigências da unidade curricular. Assim, nesta entrega, o projeto encontra-se numa fase intermédia de evolução. Nos próximos desenvolvimentos, prevê-se explorar a relação da câmara com zonas do corpo menos óbvias e mais subtis (como micromovimentos dos olhos, dedos ou expressões faciais) de modo a alcançar um resultado mais expressivo e adequado ao que o objeto pede fisicamente.
+
+
+
+##### Modelos e peças de referência (3D)
+ - Modelo completo com os motores de referência (Autodesk) [Link.](https://a360.co/4jVYkqk)
+ - Peça rotativa impressa em 3D (Autodesk) [Link.](https://a360.co/4jl04cL)
+ - Referência do motor MG995 (GrabCAD) [Link.](https://grabcad.com/library/servo-motor-mg-995-1)
+ - Referência da estrela do servo MG995 (GrabCAD) [Link.](https://grabcad.com/library/mg995-star-horn-gear-1)
+
 
 
 ## 10. Uso de IA
-O processo ocorreu com a ajuda do professor André Rocha e o Copilot integrado no VSCode.
-Com os conhecimentos do professor, escreveu-se um prompt para a IA criar um script de Python com resurso a MediaPipe. Segundamente, escreveu um script em C++ onde executa as ações.
 
-A IA foi também usada para a correção de erros e a explicação dos mesmos para melhor compreensão do código.
+O desenvolvimento do código contou com o apoio do professor André Rocha e do GitHub Copilot integrado no VS Code. Com a orientação do professor, foi elaborado um prompt para gerar o script em Python com recurso ao MediaPipe e, em seguida, o script em C++ responsável por executar as ações no Arduino. A IA foi ainda utilizada para corrigir erros e explicar o respetivo funcionamento, contribuindo para uma melhor compreensão do código.
 
 ---
 > Trabalho efetuado por Maria Carrilho, nº 2024311, e Marisa Filipe, nº 2024338, em âmbito da disciplina de Design de Inovação, exercício de Computação Física final.
